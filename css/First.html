@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        body{
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .Wrapper{
+            position: relative;
+            width: 620px;
+            height: 580px;
+            background: #eef2f2;
+            border-radius: 20px;
+        }
+        .Wrapper div{
+            position: absolute;
+            box-sizing: border-box;
+            border: 1px solid #000;
+            width: 360px;
+            height: 400px;
+            padding: 15px;
+            text-align: center;
+            overflow: hidden;
+        }
+      
+         p{
+            font-size: 10px;margin: 0 0 12px;
+        }
+         h1{
+            font-size: 26px;margin: 0 0 12px;
+        }
+        
+
+#First{
+background-color: aqua;
+border: none;
+top: 20px;left: 20px;
+/* width: 340px;height: 400px; */
+z-index: 1;
+}
+#second{
+    background-color: brown;
+    border: none;
+    top: 70px;left: 90px;bottom:40px;
+/* width: 340px;height: 400px; */
+z-index: 2;
+}
+#thrid{
+    border: none;
+    background-color:green;
+    top: 120px;left: 130px;
+/* width: 340px;height: 400px; */
+z-index: 3;
+}
+#thrid img{
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    order: 4px solid #222;
+}
+
+    </style>
+</head>
+<body>
+    <div class="Wrapper">
+    <div id="First">
+        <h1>First-Cards</h1>
+    <p >Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo quaerat ipsa ut adipisci dolor eos a, optio deserunt, quis labore, rerum numquam. Amet temporibus odio, velit asperiores maxime magnam. Molestiae?.Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo quaerat ipsa ut adipisci dolor eos a, optio deserunt, quis labore, rerum numquam. Amet temporibus odio, velit asperiores maxime magnam. Molestiae?..Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo quaerat ipsa ut adipisci dolor eos a, optio deserunt, quis labore, rerum numquam. Amet temporibus odio, velit asperiores maxime magnam. Molestiae?...Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo quaerat ipsa ut adipisci dolor eos a, optio deserunt, quis labore, rerum numquam. Amet temporibus odio, velit asperiores maxime magnam. Molestiae?</p> 
+</div>
+    <div id="second"> 
+        <h1>second-Cards</h1>  
+    <p >Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo quaerat ipsa ut adipisci dolor eos a, optio deserunt, quis labore, rerum numquam. Amet temporibus odio, velit asperiores maxime magnam. Molestiae?.Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo quaerat ipsa ut adipisci dolor eos a, optio deserunt, quis labore, rerum numquam. Amet temporibus odio, velit asperiores maxime magnam. Molestiae?..Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo quaerat ipsa ut adipisci dolor eos a, optio deserunt, quis labore, rerum numquam. Amet temporibus odio, velit asperiores maxime magnam. Molestiae?...Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo quaerat ipsa ut adipisci dolor eos a, optio deserunt, quis labore, rerum numquam. Amet temporibus odio, velit asperiores maxime magnam. Molestiae?</p>
+    </div> 
+    <div id="thrid">
+        <h1>Thrid-Cards</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo quaerat ipsa ut adipisci dolor eos a, optio deserunt, quis labore, rerum numquam. Amet temporibus odio, velit asperiores maxime magnam. Molestiae?.Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo quaerat ipsa ut adipisci dolor eos a, optio deserunt, quis labore, rerum numquam. Amet temporibus odio, velit asperiores maxime magnam. Molestiae?..Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo quaerat ipsa ut adipisci dolor eos a, optio deserunt, quis labore, rerum numquam. Amet temporibus odio, velit asperiores maxime magnam. Molestiae?...Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo quaerat ipsa ut adipisci dolor eos a, optio deserunt, quis labore, rerum numquam. Amet temporibus odio, velit asperiores maxime magnam. Molestiae?</p>
+     <img src="samplephoto.jpg" alt="photo">
+</div>
+</div>
+</body>
+</html>

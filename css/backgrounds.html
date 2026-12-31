@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 8px;
+            font-family: 'Times New Roman', Times, serif;
+            display: flex;
+            gap: 140px;
+        }
+        h3{
+            margin: 12px 0 10px;
+            font-size: 19px;
+        }
+
+    .box{
+        width: 112px;
+        height: 112px;
+        border: 1px solid #000;
+    }
+
+    #color{
+        background-color: yellow;
+    }
+    #image{
+        background-image: url("cake.jpg");
+        background-repeat: no-repeat;
+    }
+    #image-size{
+        background-image: url("cake.jpg");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    #linear{
+        background-image: linear-gradient(blue,yellow,green,red);
+    }
+    #radial{
+        background-image: radial-gradient(red,yellow,red,yellow,red);
+    }
+    </style>
+</head>
+<body>
+    <div class="col">
+        <h3>1.background color</h3>
+        <div class="box" id="color"></div>
+          <h3>2.background-image</h3>
+        <div class="box" id="image"></div>
+          <h3>3.background-image with background</h3>
+        <div class="box" id="image-size"></div>
+    </div>
+
+    <div class="col">
+        <h3>4.background linear-gradient</h3>
+        <div class="box" id="linear"></div>
+          <h3>5.background radial gradient</h3>
+        <div class="box" id="radial"></div>
+         
+
+    </div>
+</body>
+</html>

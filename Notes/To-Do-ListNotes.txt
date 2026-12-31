@@ -1,0 +1,673 @@
+JAVASCRIPT REVISION NOTES
+Project: My To-Do List Application
+1. What is JavaScript?
+
+JavaScript is a programming language used to make web pages interactive.
+
+In our To-Do List project:
+
+HTML – Creates the structure.
+CSS – Designs the webpage.
+JavaScript – Makes the application work.
+
+Example:
+
+HTML creates an Add button.
+CSS gives the button color and design.
+JavaScript makes the button add a task.
+2. JavaScript Variables
+
+Variables are used to store data.
+
+Example:
+
+javascript
+let taskName = "Learn JavaScript";
+
+let priority = "Medium";
+
+let completed = false;
+
+
+Important:
+
+let – Creates a variable that can be reassigned.
+const – Creates a variable that cannot be reassigned.
+var – Older way to declare variables.
+
+Data types:
+
+String – "Hello"
+Number – 10
+Boolean – true or false
+Array – Multiple values
+Object – Stores information in key-value pairs.
+3. Getting HTML Elements (DOM)
+
+DOM means Document Object Model.
+
+JavaScript uses DOM to access HTML elements.
+
+HTML:
+
+HTML
+<input type="text" id="taskInput">
+
+<ul id="taskList"></ul>
+
+
+JavaScript:
+
+javascript
+const taskInput = document.getElementById("taskInput");
+
+const taskList = document.getElementById("taskList");
+
+
+Explanation:
+
+document – Represents the HTML document.
+getElementById() – Finds an HTML element using its ID.
+taskInput – Stores the input element.
+taskList – Stores the UL element.
+
+IMPORTANT: The ID in JavaScript must match the ID in HTML.
+
+4. JavaScript Functions
+
+A function is a block of code that performs a particular task.
+
+Example:
+
+javascript
+function addTask() {
+
+    console.log("Task added");
+
+}
+
+
+To call the function:
+
+javascript
+addTask();
+
+
+In our HTML:
+
+HTML
+<button onclick="addTask()">Add</button>
+
+
+When the user clicks Add, the addTask() function executes.
+
+5. Getting Input Values
+
+To get the text entered by the user, use .value.
+
+Example:
+
+javascript
+let task = taskInput.value;
+
+console.log(task);
+
+
+If the user enters:
+
+Learn HTML
+
+The variable task stores:
+
+"Learn HTML"
+
+Remember:
+
+.value gets the input value.
+
+6. If and Else Conditions
+
+Conditions help JavaScript make decisions.
+
+Example:
+
+javascript
+if (task === "") {
+
+    alert("Please enter a task");
+
+    return;
+
+}
+
+
+Explanation:
+
+if – Checks a condition.
+=== – Checks strict equality.
+alert() – Displays a message.
+return – Stops the current function.
+
+Example with else:
+
+javascript
+if (task === "") {
+
+    alert("Please enter a task");
+
+} else {
+
+    console.log("Task added");
+
+}
+
+
+IMPORTANT: Keep the code that uses a local variable inside its function.
+
+7. Creating HTML Elements Using JavaScript
+
+JavaScript can create new HTML elements.
+
+Example:
+
+javascript
+let li = document.createElement("li");
+
+
+This creates:
+
+HTML
+<li></li>
+
+
+Another example:
+
+javascript
+let button = document.createElement("button");
+
+
+This creates a new button.
+
+8. Adding Text to HTML Elements
+
+Use textContent to add text.
+
+Example:
+
+javascript
+li.textContent = task;
+
+
+If task contains "Learn JavaScript", the result is:
+
+HTML
+<li>Learn JavaScript</li>
+
+
+For a button:
+
+javascript
+button.textContent = "Delete";
+
+
+This displays Delete on the button.
+
+IMPORTANT: Setting textContent replaces the existing contents of that element.
+
+9. appendChild()
+
+appendChild() adds an HTML element inside another HTML element.
+
+Example:
+
+javascript
+li.appendChild(button);
+
+
+This adds the button inside the list item.
+
+Another example:
+
+javascript
+taskList.appendChild(li);
+
+
+This adds the list item inside the UL.
+
+Remember:
+
+li.appendChild(button) – Adds button inside LI.
+taskList.appendChild(li) – Adds LI inside UL.
+10. Button Click Events
+
+We use click events to perform actions when the user clicks a button.
+
+Example:
+
+javascript
+button.onclick = function() {
+
+    li.remove();
+
+};
+
+
+Explanation:
+
+onclick – Detects a button click.
+function() – Runs code when clicked.
+li.remove() – Removes the list item.
+
+IMPORTANT DIFFERENCE:
+
+javascript
+button.remove();
+
+
+Removes the button.
+
+javascript
+li.remove();
+
+
+Removes the complete list item, including the button.
+
+11. Clearing the Input Box
+
+After adding a task, clear the input.
+
+Correct:
+
+javascript
+taskInput.value = "";
+
+
+Avoid:
+
+javascript
+taskInput.value = " ";
+
+
+The second example puts a space inside the input.
+
+12. Complete To-Do List JavaScript Code
+
+HTML:
+
+HTML
+<input type="text" id="taskInput" placeholder="Enter your task">
+
+<button onclick="addTask()">Add</button>
+
+<h2>Tasks</h2>
+
+<ul id="taskList"></ul>
+
+
+JavaScript:
+
+javascript
+const taskInput = document.getElementById("taskInput");
+
+const taskList = document.getElementById("taskList");
+
+
+function addTask() {
+
+    let task = taskInput.value.trim();
+
+    if (task === "") {
+
+        alert("Please enter the task");
+
+        return;
+
+    }
+
+    let li = document.createElement("li");
+
+    li.textContent = task;
+
+    let button = document.createElement("button");
+
+    button.textContent = "Delete";
+
+    button.onclick = function() {
+
+        li.remove();
+
+    };
+
+    li.appendChild(button);
+
+    taskList.appendChild(li);
+
+    taskInput.value = "";
+
+}
+
+13. Understand the Complete Program Flow
+
+When the user clicks Add:
+
+JavaScript calls addTask().
+Gets the input value.
+Checks whether the input is empty.
+Creates a new LI element.
+Adds the task text to LI.
+Creates a Delete button.
+Adds Delete text to the button.
+Adds a click event to the button.
+Adds the button inside LI.
+Adds LI inside UL.
+Clears the input box.
+
+When the user clicks Delete:
+
+The click event executes.
+li.remove() removes the corresponding task.
+14. Common JavaScript Mistakes
+Mistake 1: Variable scope
+
+WRONG:
+
+javascript
+function addTask() {
+
+    let task = taskInput.value;
+
+}
+
+if (task === "") {
+
+    alert("Enter task");
+
+}
+
+
+Why wrong?
+
+The variable task is declared inside the function. It cannot be accessed outside that function.
+
+CORRECT:
+
+javascript
+function addTask() {
+
+    let task = taskInput.value;
+
+    if (task === "") {
+
+        alert("Enter task");
+
+        return;
+
+    }
+
+}
+
+Mistake 2: Forgetting appendChild()
+
+WRONG:
+
+javascript
+let button = document.createElement("button");
+
+button.textContent = "Delete";
+
+
+The button is created but not displayed.
+
+CORRECT:
+
+javascript
+li.appendChild(button);
+
+Mistake 3: Wrong order of code
+
+WRONG:
+
+javascript
+li.appendChild(button);
+
+li.textContent = task;
+
+
+The textContent assignment removes the button from LI.
+
+CORRECT:
+
+javascript
+li.textContent = task;
+
+li.appendChild(button);
+
+Mistake 4: Incorrect remove()
+
+WRONG:
+
+javascript
+button.remove = task;
+
+
+CORRECT:
+
+javascript
+button.onclick = function() {
+
+    li.remove();
+
+};
+
+Mistake 5: Not clearing the input
+
+CORRECT:
+
+javascript
+taskInput.value = "";
+
+15. Debugging JavaScript
+
+Debugging means finding and fixing errors in your code.
+
+How to debug:
+
+Open your webpage in Chrome.
+Press F12.
+Open the Console tab.
+Look for red error messages.
+Check the line number mentioned in the error.
+Check spelling, brackets and element IDs.
+
+Use console.log():
+
+javascript
+console.log(task);
+
+console.log(taskInput);
+
+console.log(taskList);
+
+This helps you understand what values JavaScript is receiving.
+
+16. JavaScript Methods Learned So Far
+Method / Property	Purpose
+getElementById()	Gets an HTML element
+value	Gets input value
+createElement()	Creates HTML elements
+textContent	Adds or changes text
+appendChild()	Adds an element inside another
+remove()	Removes an element
+onclick	Detects a click
+console.log()	Displays information in console
+alert()	Displays a popup message
+trim()	Removes spaces from the beginning and end
+17. Important Revision Questions
+What is JavaScript?
+What is a variable?
+What is the difference between let and const?
+What is a function?
+What is DOM?
+What does getElementById() do?
+What is the purpose of .value?
+What is the purpose of an if condition?
+What does createElement() do?
+What is textContent?
+What does appendChild() do?
+What is onclick?
+What is the difference between button.remove() and li.remove()?
+Why do we use return?
+Why do we use console.log()?
+18. Next Topics to Learn
+
+After understanding the above topics, learn these in order:
+
+Arrays
+Objects
+forEach() loop
+addEventListener()
+Array push()
+Array filter()
+Edit and delete tasks
+Complete and pending tasks
+Local Storage
+Search and filter functionality
+FINAL REVISION ADVICE
+
+Don't memorize the complete JavaScript code.
+
+Understand:
+
+What each line does.
+Why we write that line.
+Where we should write it.
+What happens when the user clicks a button.
+
+Practice writing the code without looking at your notes.
+
+Remember:
+
+HTML = Structure CSS = Design JavaScript = Functionality
+
+Learn one concept at a time. Build one feature at a time.
+
+Practice → Make mistakes → Debug → Understand → Improve.
+
+------------------------------------------------------------------------------------------------------------
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside>
+            Logo
+            Navigation
+            Profile
+        </aside>
+
+        <!-- Main Content -->
+        <main>
+
+            <!-- Header -->
+            <header>
+                Heading
+                Add Task Button
+            </header>
+
+            <!-- Dashboard Cards -->
+            <section>
+                Cards
+            </section>
+
+            <!-- Tasks -->
+            <section>
+                Search
+                Filters
+                Task List
+            </section>
+
+            <!-- Footer -->
+            <footer>
+                Footer Text
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+
+
+-------CSS------------------
+/* Step 1: Global styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7fc;
+}
+
+/* Step 2: Main layout */
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Step 3: Sidebar */
+
+.sidebar {
+    width: 278px;
+    background-color: white;
+}
+
+/* Step 4: Main content */
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+}
+
+
+
+
+
+---------javascript------------------------
+// Step 1: Create an array
+
+let tasks = [];
+
+
+// Step 2: Create a function
+
+function addTask() {
+
+    // Ask the user for a task name
+
+    let taskName = prompt("Enter task name");
+
+
+    // Step 3: Check the input
+
+    if (taskName === null || taskName.trim() === "") {
+        return;
+    }
+
+
+    // Step 4: Add task to array
+
+    tasks.push(taskName);
+
+
+    // Step 5: Display tasks
+
+    console.log(tasks);
+
+}
+high oder function and cruving 

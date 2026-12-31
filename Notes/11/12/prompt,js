@@ -1,0 +1,136 @@
+Project: Foodie – Online Food Delivery Website
+
+Act as a professional frontend web developer and UI/UX designer.
+
+I am a beginner in web development. Help me build a modern, responsive food delivery website inspired by Zomato and Swiggy, but with a unique custom design and branding.
+
+1. Technologies
+
+Use only:
+
+HTML5
+CSS3
+Vanilla JavaScript
+
+Do not use React, Angular, Bootstrap, Tailwind CSS, or other frontend frameworks.
+
+Use LocalStorage for demo user data, login sessions, and shopping cart functionality.
+
+2. Website Design
+
+Create a modern, attractive, premium-looking food delivery website.
+
+Brand name: Foodie
+
+Color palette:
+
+Primary: #FF6548
+Background: #FFFAF5
+Dark text: #292929
+Secondary: #FFF4E8
+White: #FFFFFF
+
+Design requirements:
+
+Modern navigation bar
+Attractive food images
+Smooth hover effects
+Rounded cards and buttons
+Clean typography
+Responsive mobile and desktop layouts
+Professional spacing and alignment
+3. Website Pages
+
+Create the following pages:
+
+Landing Page (index.html)
+Logo
+Navigation bar
+Hero section
+Food images
+Login and Sign Up buttons
+Explore Restaurants button
+Features section
+Footer
+Sign Up Page (signup.html)
+Full name
+Email
+Phone number
+Password
+Confirm password
+Form validation
+Register button
+Login Page (login.html)
+Email or phone number
+Password
+Remember me
+Forgot password
+Login button
+Main Homepage (home.html)
+Navbar
+Location selector
+Search bar
+Food categories
+Popular restaurants
+Restaurant cards
+Offers and discounts
+Recommended food
+Restaurant Details Page (restaurant.html)
+Restaurant information
+Restaurant image
+Rating and delivery time
+Food menu
+Food prices
+Add to Cart buttons
+Cart Page (cart.html)
+Selected food items
+Increase/decrease quantity
+Remove items
+Subtotal
+Delivery charges
+Total amount
+Checkout button
+Order Success Page (success.html)
+Order confirmation
+Order summary
+Order ID (demo)
+Back to Home button
+4. JavaScript Functionality
+
+Implement:
+
+Registration form validation
+Login validation
+Demo authentication
+Logout functionality
+Search functionality
+Food category filtering
+Restaurant filtering
+Add to Cart
+Remove from Cart
+Increase/decrease quantity
+Automatic price calculation
+Checkout functionality
+Order confirmation
+
+Persist the demo cart and user session using LocalStorage.
+
+Never store real passwords in LocalStorage. Explain that production authentication requires a secure backend.
+
+5. Project Folder Structure
+
+Foodie-Website/ │ ├── index.html ├── signup.html ├── login.html ├── home.html ├── restaurant.html ├── cart.html ├── success.html │ ├── css/ │ ├── style.css │ └── responsive.css │ ├── js/ │ ├── main.js │ ├── auth.js │ └── cart.js │ └── images/ ├── logo.png ├── banner.jpg └── food images
+
+6. Important Development Instructions
+
+I am a beginner, so develop this project step by step.
+
+For every step:
+
+Explain what we are building.
+Tell me which file to create.
+Provide the complete code.
+Explain important HTML elements.
+Explain CSS styling.
+Explain JavaScript functionality.
+Tell me how to run the code in VS

@@ -1,0 +1,76 @@
+TASKFLOW – STUDY NOTES
+
+TOPIC: ICONS AND SYMBOLS IN WEB DEVELOPMENT
+
+WHAT ARE ICONS?
+
+Icons are small graphical symbols used on websites to represent actions or features.
+
+Examples: ✓ = Completed task 🔍 = Search 🕒 = Pending task ✏️ = Edit task 🗑️ = Delete task
+
+= Add new task ▦ = Dashboard
+
+Why do we use icons?
+
+Make websites attractive.
+Help users understand actions.
+Improve website appearance.
+Save space.
+WEBSITES TO GET ICONS
+Lucide Icons Website: https://lucide.dev/icons/
+Google Material Symbols Website: https://fonts.google.com/icons
+Font Awesome Website: https://fontawesome.com/icons
+
+Recommended for beginners: Lucide Icons.
+
+IMPORTANT ICONS FOR TASKFLOW
+
+Icon Name Usage
+
+layout-dashboard Dashboard clock Pending check Completed search Search pencil Edit trash-2 Delete plus Add task calendar Due date
+
+HOW TO USE SYMBOLS IN HTML
+
+Example:
+
+<button>✓ Completed</button> <button>◷ Pending</button> <button>＋ Add New Task</button> <button>✏️ Edit</button> <button>🗑️ Delete</button>
+
+Explanation:
+
+button creates a button.
+✓ displays a check mark.
+＋ displays a plus symbol.
+✏️ displays an edit symbol.
+WHAT IS SVG?
+
+SVG stands for Scalable Vector Graphics.
+
+It is a format used to create icons and graphics on websites.
+
+Advantages:
+
+Icons remain clear when resized.
+We can change their colors.
+We can adjust their width and height.
+SVG can be added directly to HTML.
+HOW TO COPY AN SVG ICON
+Visit Lucide Icons.
+Search for an icon name.
+Select your preferred icon.
+Copy its SVG code.
+Open index.html.
+Paste the SVG code where you want the icon.
+IMPORTANT TERMS
+
+Icon = Small visual symbol. SVG = Scalable Vector Graphics. HTML = Creates website structure. CSS = Styles the website. Symbol = A character representing something. Lucide = An open-source icon library. Font Awesome = A popular icon library.
+
+REMEMBER
+
+For the TaskFlow beginner project:
+
+Use simple symbols.
+Copy SVG icons when needed.
+Avoid complicated libraries for now.
+Learn HTML, CSS and JavaScript step by step.
+
+END OF NOTES

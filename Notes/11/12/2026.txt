@@ -1,0 +1,271 @@
+JAVASCRIPT NOTES
+
+TOPICS:
+
+JavaScript Functions
+Callback Functions
+Higher-Order Functions
+Function Prototype
+Prototype Chain
+Currying
+JAVASCRIPT FUNCTIONS
+
+A function is a reusable block of code that performs a particular task.
+
+Example:
+
+function add(a, b) { return a + b; }
+
+console.log(add(10, 20));
+
+Output: 30
+
+Explanation:
+
+function is used to create a function.
+add is the function name.
+a and b are parameters.
+10 and 20 are arguments.
+return sends the result back.
+CALLBACK FUNCTION
+
+A callback function is a function passed as an argument to another function.
+
+Example:
+
+function greet() { console.log("Hello!"); }
+
+function welcome(callback) { callback(); }
+
+welcome(greet);
+
+Output: Hello!
+
+Explanation:
+
+greet is the callback function.
+welcome accepts a function as an argument.
+callback() executes the passed function.
+HIGHER-ORDER FUNCTION (HOF)
+
+Definition:
+
+A Higher-Order Function is a function that does at least one of these things:
+
+Accepts another function as an argument.
+Returns another function.
+
+Example 1: Accepting another function
+
+function sayHello() { console.log("Hello JavaScript"); }
+
+function executeFunction(callback) { callback(); }
+
+executeFunction(sayHello);
+
+Output: Hello JavaScript
+
+Example 2: Returning another function
+
+function outerFunction() { return function innerFunction() { console.log("Inner function executed"); }; }
+
+const result = outerFunction(); result();
+
+Output: Inner function executed
+
+BUILT-IN HIGHER-ORDER FUNCTIONS
+
+A. map()
+
+map() creates a new array by performing an operation on every element.
+
+Example:
+
+const numbers = [1, 2, 3, 4];
+
+const result = numbers.map(function(num) { return num * 2; });
+
+console.log(result);
+
+Output: [2, 4, 6, 8]
+
+B. filter()
+
+filter() creates a new array containing elements that satisfy a condition.
+
+Example:
+
+const numbers = [1, 2, 3, 4, 5, 6];
+
+const result = numbers.filter(function(num) { return num % 2 === 0; });
+
+console.log(result);
+
+Output: [2, 4, 6]
+
+C. reduce()
+
+reduce() processes array elements and combines them into a single accumulated result.
+
+Example:
+
+const numbers = [1, 2, 3, 4];
+
+const result = numbers.reduce(function(acc, num) { return acc + num; }, 0);
+
+console.log(result);
+
+Output: 10
+
+Difference:
+
+map() - Transforms elements and returns a new array. filter() - Selects elements and returns a new array. reduce() - Combines elements into a single accumulated value.
+
+All three accept callback functions.
+
+FUNCTION PROTOTYPE
+
+Definition:
+
+A prototype is an object that JavaScript uses to implement inheritance and share properties and methods between objects.
+
+Example:
+
+function Student(name) { this.name = name; }
+
+Student.prototype.study = function() { console.log(this.name + " is studying"); };
+
+const student1 = new Student("John"); const student2 = new Student("David");
+
+student1.study(); student2.study();
+
+Output: John is studying David is studying
+
+Explanation:
+
+Student is a constructor function.
+Student.prototype contains the shared study() method.
+new Student() creates a new object.
+The created object is linked to Student.prototype.
+Both objects can access the study() method.
+PROTOTYPE CHAIN
+
+The prototype chain is the mechanism JavaScript uses to search for properties and methods.
+
+When JavaScript cannot find a property on an object, it searches its prototype.
+
+Example:
+
+function Person(name) { this.name = name; }
+
+Person.prototype.city = "Hyderabad";
+
+const p1 = new Person("John");
+
+console.log(p1.name); console.log(p1.city);
+
+Output: John Hyderabad
+
+Why does p1.city work?
+
+Because JavaScript searches Person.prototype when it cannot find city directly on p1.
+
+IMPORTANT TERMS:
+
+prototype: An object used as the prototype for instances created by a constructor.
+
+proto: A legacy accessor for an object's internal prototype.
+
+Object.getPrototypeOf(): Modern method used to get an object's prototype.
+
+new: Creates an object and links it to the constructor's prototype.
+
+CURRYING IN JAVASCRIPT
+
+Definition:
+
+Currying is a technique that converts a function accepting multiple arguments into a sequence of functions, each accepting one argument.
+
+Normal function:
+
+function add(a, b, c) { return a + b + c; }
+
+console.log(add(10, 20, 30));
+
+Output: 60
+
+Curried function:
+
+function add(a) { return function(b) { return function(c) { return a + b + c; }; }; }
+
+console.log(add(10)(20)(30));
+
+Output: 60
+
+How does it work?
+
+Step 1: const first = add(10);
+
+Step 2: const second = first(20);
+
+Step 3: const result = second(30);
+
+The final result is 60.
+
+Each function remembers the previous arguments using closures.
+
+PRACTICAL CURRYING EXAMPLE
+
+function multiply(a) { return function(b) { return a * b; }; }
+
+const multiplyBy2 = multiply(2);
+
+console.log(multiplyBy2(5)); console.log(multiplyBy2(10));
+
+Output: 10 20
+
+Benefit: We can create reusable functions with predefined values.
+
+DIFFERENCE BETWEEN ALL THREE
+
+Higher-Order Function: Accepts another function or returns another function.
+
+Prototype: Allows objects to share methods and supports inheritance.
+
+Currying: Converts a function with multiple arguments into chained functions.
+
+IMPORTANT INTERVIEW QUESTIONS
+
+Q1. What is a Higher-Order Function?
+
+Answer: A function that accepts another function as an argument or returns another function.
+
+Q2. What is a callback function?
+
+Answer: A function passed as an argument to another function.
+
+Q3. Is map() a Higher-Order Function?
+
+Answer: Yes. Because it accepts a callback function.
+
+Q4. What is a prototype?
+
+Answer: An object used by JavaScript to implement inheritance and share methods.
+
+Q5. What is a prototype chain?
+
+Answer: The mechanism JavaScript uses to search for properties and methods through linked prototype objects.
+
+Q6. Difference between prototype and proto?
+
+Answer: prototype is a property of constructor functions. proto is a legacy accessor for an object's internal prototype.
+
+Q7. What is currying?
+
+Answer: Converting a function with multiple arguments into a sequence of functions accepting arguments one at a time.
+
+Q8. What are the benefits of currying?
+
+Answer: It helps create reusable functions and reuse predefined values.
+
+END OF JAVASCRIPT NOTES

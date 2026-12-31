@@ -1,0 +1,195 @@
+JAVASCRIPT ARRAYS - STUDY NOTES
+================================
+
+1. WHAT IS AN ARRAY?
+
+An array is a special JavaScript object used to store multiple values in a single variable.
+
+Example:
+
+const products = ["Laptop", "Mobile", "Mouse"];
+
+console.log(products);
+
+Output:
+["Laptop", "Mobile", "Mouse"]
+
+WHY DO WE USE ARRAYS?
+- Store multiple values in one variable.
+- Manage collections of data.
+- Search and filter records.
+- Add and remove elements.
+- Process dynamic data from APIs.
+
+2. HOW ARRAYS WORK
+
+JavaScript arrays contain indexed elements.
+
+Example:
+
+const fruits = ["Apple", "Banana", "Orange", "Mango"];
+
+Index    Value
+0        Apple
+1        Banana
+2        Orange
+3        Mango
+
+IMPORTANT:
+JavaScript arrays use ZERO-BASED INDEXING.
+The first element starts at index 0.
+
+3. CREATING ARRAYS
+
+Recommended approach: Array literal.
+
+const numbers = [10, 20, 30, 40];
+
+Another approach:
+
+const numbers = new Array(10, 20, 30);
+
+Prefer array literals for normal array creation.
+
+4. ACCESSING ARRAY ELEMENTS
+
+Syntax:
+
+arrayName[index]
+
+Example:
+
+const fruits = ["Apple", "Banana", "Orange"];
+
+console.log(fruits[0]); // Apple
+console.log(fruits[1]); // Banana
+console.log(fruits[2]); // Orange
+
+Accessing an invalid index generally returns undefined.
+
+5. ARRAY LENGTH
+
+The length property returns the total number of elements.
+
+Example:
+
+const numbers = [10, 20, 30, 40];
+
+console.log(numbers.length); // 4
+
+IMPORTANT FORMULA:
+
+Last Index = Array Length - 1
+
+Example:
+
+console.log(numbers[numbers.length - 1]); // 40
+
+6. UPDATING ARRAY ELEMENTS
+
+Example:
+
+const fruits = ["Apple", "Banana", "Orange"];
+
+fruits[1] = "Grapes";
+
+console.log(fruits);
+
+Output:
+["Apple", "Grapes", "Orange"]
+
+7. CONST WITH ARRAYS
+
+A const array can be modified.
+
+Example:
+
+const numbers = [10, 20, 30];
+
+numbers.push(40); // Allowed
+numbers[0] = 100; // Allowed
+
+But reassignment is not allowed:
+
+numbers = [100, 200]; // Error
+
+8. REAL-WORLD APPLICATIONS
+
+E-commerce:
+Store products and shopping cart items.
+
+Banking:
+Store transaction records.
+
+Employee management:
+Store employee information.
+
+Social media:
+Store posts, comments and followers.
+
+Dashboards:
+Store reports and analytics.
+
+9. ARRAY OF OBJECTS
+
+Example:
+
+const employees = [
+    {
+        id: 101,
+        name: "Rahul",
+        department: "IT"
+    },
+    {
+        id: 102,
+        name: "Priya",
+        department: "HR"
+    }
+];
+
+console.log(employees[0].name);
+
+Output:
+Rahul
+
+10. COMMON MISTAKES
+
+Mistake 1:
+Using an incorrect index.
+
+Mistake 2:
+Forgetting that indexing starts from zero.
+
+Mistake 3:
+Using array.length to access the last element without subtracting one.
+
+Mistake 4:
+Thinking const makes array contents immutable.
+
+11. INTERVIEW QUESTIONS
+
+Q1. What is an array?
+An ordered collection of values stored in a single variable.
+
+Q2. What is zero-based indexing?
+The first element starts at index zero.
+
+Q3. How do you find array length?
+Using arrayName.length.
+
+Q4. Can arrays store different data types?
+Yes.
+
+Q5. Can we modify a const array?
+Yes, its contents can be modified, but the variable cannot be reassigned.
+
+12. IMPORTANT POINTS TO REMEMBER
+
+- Arrays store multiple values.
+- Array indexes start from zero.
+- The length property gives the number of elements.
+- The last index is length minus one.
+- Array elements can be updated.
+- JavaScript arrays are dynamic.
+- Arrays can contain objects and other arrays.
+- Prefer const when the array variable does not need reassignment.
